@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ILP System Documentation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#07080f;
+  --surface:#0f111a;
+  --surface2:#161826;
+  --border:#1e2235;
+  --primary:#5b8af5;
+  --primary-glow:rgba(91,138,245,.18);
+  --accent:#38d9a9;
+  --accent2:#f7b731;
+  --accent3:#fc5c65;
+  --text:#e2e8f7;
+  --text-muted:#6b7a9e;
+  --radius:14px;
+  --sidebar:260px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);display:flex;min-height:100vh;overflow-x:hidden;}
+
+/* ─── Sidebar ─── */
+#sidebar{
+  position:fixed;top:0;left:0;height:100vh;width:var(--sidebar);
+  background:var(--surface);border-right:1px solid var(--border);
+  display:flex;flex-direction:column;overflow-y:auto;z-index:100;
+  transition:transform .3s;
+}
+#sidebar::-webkit-scrollbar{width:4px;}
+#sidebar::-webkit-scrollbar-thumb{background:var(--border);}
+.logo{padding:28px 20px 20px;border-bottom:1px solid var(--border);}
+.logo-badge{display:inline-flex;align-items:center;gap:10px;}
+.logo-icon{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--primary),#8b5cf6);display:flex;align-items:center;justify-content:center;font-size:20px;}
+.logo-text span{display:block;font-weight:800;font-size:15px;color:#fff;}
+.logo-text small{font-size:10px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.08em;}
+nav{padding:12px 10px;flex:1;}
+.nav-section{font-size:9px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.1em;padding:14px 10px 6px;}
+.nav-item{
+  display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:9px;
+  cursor:pointer;font-size:13px;color:var(--text-muted);transition:all .2s;text-decoration:none;
+  margin-bottom:2px;
+}
+.nav-item:hover{background:var(--surface2);color:var(--text);}
+.nav-item.active{background:var(--primary-glow);color:var(--primary);font-weight:600;}
+.nav-item .mi{font-size:17px;}
+.nav-badge{margin-left:auto;font-size:9px;font-weight:700;padding:2px 7px;border-radius:20px;background:var(--primary-glow);color:var(--primary);}
+
+/* ─── Main ─── */
+#main{margin-left:var(--sidebar);flex:1;padding:48px 56px;max-width:100%;}
+section{padding-top:80px;margin-top:-40px;}
+
+/* ─── Hero ─── */
+.hero{
+  background:linear-gradient(135deg,#0e1627 0%,#111827 60%,#0a0f1e 100%);
+  border:1px solid var(--border);border-radius:20px;padding:52px 52px 44px;
+  position:relative;overflow:hidden;margin-bottom:56px;
+}
+.hero::before{
+  content:'';position:absolute;top:-40px;right:-40px;width:320px;height:320px;
+  background:radial-gradient(circle,rgba(91,138,245,.12) 0%,transparent 70%);
+  border-radius:50%;
+}
+.hero-tag{display:inline-flex;align-items:center;gap:6px;background:var(--primary-glow);
+  color:var(--primary);font-size:11px;font-weight:700;padding:5px 12px;
+  border-radius:20px;border:1px solid rgba(91,138,245,.25);margin-bottom:20px;letter-spacing:.05em;text-transform:uppercase;}
+.hero h1{font-size:clamp(26px,4vw,42px);font-weight:800;line-height:1.2;margin-bottom:14px;
+  background:linear-gradient(135deg,#fff 0%,#8ba7f5 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.hero p{font-size:15px;color:var(--text-muted);max-width:560px;line-height:1.7;margin-bottom:28px;}
+.hero-chips{display:flex;flex-wrap:wrap;gap:10px;}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:9px;
+  font-size:12px;font-weight:600;border:1px solid;letter-spacing:.02em;}
+.chip-blue{background:rgba(91,138,245,.1);color:#7dacf5;border-color:rgba(91,138,245,.25);}
+.chip-green{background:rgba(56,217,169,.1);color:#38d9a9;border-color:rgba(56,217,169,.25);}
+.chip-yellow{background:rgba(247,183,49,.1);color:#f7b731;border-color:rgba(247,183,49,.25);}
+.chip-red{background:rgba(252,92,101,.1);color:#fc8a90;border-color:rgba(252,92,101,.25);}
+.chip-purple{background:rgba(139,92,246,.1);color:#a78bfa;border-color:rgba(139,92,246,.25);}
+
+/* ─── Section headers ─── */
+.section-header{margin-bottom:32px;}
+.section-tag{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--primary);margin-bottom:8px;}
+.section-title{font-size:clamp(20px,3vw,30px);font-weight:800;color:#fff;}
+.section-desc{margin-top:8px;font-size:14px;color:var(--text-muted);line-height:1.7;max-width:640px;}
+hr.divider{border:none;border-top:1px solid var(--border);margin:56px 0;}
+
+/* ─── Cards grid ─── */
+.cards{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));margin-bottom:32px;}
+.card{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:24px;transition:all .25s;position:relative;overflow:hidden;
+}
+.card:hover{border-color:var(--primary);transform:translateY(-3px);box-shadow:0 12px 40px rgba(91,138,245,.12);}
+.card-icon{width:44px;height:44px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:16px;}
+.card h3{font-size:15px;font-weight:700;color:#fff;margin-bottom:8px;}
+.card p{font-size:13px;color:var(--text-muted);line-height:1.6;}
+.card-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;}
+
+/* ─── Arch diagram ─── */
+.arch{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));margin:28px 0;}
+.arch-node{
+  background:var(--surface2);border:1px solid var(--border);border-radius:12px;
+  padding:20px;text-align:center;position:relative;
+}
+.arch-node .icon{font-size:32px;margin-bottom:10px;display:block;}
+.arch-node h4{font-size:13px;font-weight:700;color:#fff;margin-bottom:4px;}
+.arch-node p{font-size:11px;color:var(--text-muted);}
+.arch-node .badge{position:absolute;top:10px;right:10px;font-size:9px;font-weight:700;
+  padding:3px 8px;border-radius:20px;}
+
+/* ─── API table ─── */
+.api-table{width:100%;border-collapse:collapse;margin:20px 0;}
+.api-table th{text-align:left;font-size:11px;font-weight:700;text-transform:uppercase;
+  color:var(--text-muted);letter-spacing:.08em;padding:10px 14px;border-bottom:1px solid var(--border);}
+.api-table td{padding:11px 14px;font-size:13px;border-bottom:1px solid rgba(30,34,53,.7);vertical-align:middle;}
+.api-table tr:last-child td{border-bottom:none;}
+.api-table tr:hover td{background:rgba(255,255,255,.015);}
+.method{display:inline-block;padding:3px 9px;border-radius:6px;font-size:10px;font-weight:700;
+  font-family:'Fira Code',monospace;letter-spacing:.02em;}
+.method-get{background:rgba(56,217,169,.15);color:#38d9a9;}
+.method-post{background:rgba(91,138,245,.15);color:#7dacf5;}
+.method-patch{background:rgba(247,183,49,.15);color:#f7b731;}
+.method-delete{background:rgba(252,92,101,.15);color:#fc8a90;}
+.method-put{background:rgba(139,92,246,.15);color:#a78bfa;}
+.path{font-family:'Fira Code',monospace;font-size:12px;color:#c9d4f0;}
+.auth-badge{font-size:10px;padding:2px 8px;border-radius:20px;background:rgba(252,92,101,.12);color:#fc8a90;font-weight:600;}
+
+/* ─── Stack pills ─── */
+.stack{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0;}
+.stack-item{display:flex;align-items:center;gap:7px;padding:7px 14px;border-radius:9px;
+  background:var(--surface2);border:1px solid var(--border);font-size:12px;font-weight:600;color:var(--text);}
+.stack-dot{width:8px;height:8px;border-radius:50%;}
+
+/* ─── Flow steps ─── */
+.flow{display:flex;flex-direction:column;gap:0;margin:20px 0;}
+.flow-step{display:flex;gap:20px;padding:18px 0;}
+.flow-step:not(:last-child){border-bottom:1px solid var(--border);}
+.flow-num{
+  width:32px;height:32px;min-width:32px;border-radius:50%;
+  background:linear-gradient(135deg,var(--primary),#8b5cf6);
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:800;color:#fff;margin-top:2px;
+}
+.flow-content h4{font-size:14px;font-weight:700;color:#fff;margin-bottom:4px;}
+.flow-content p{font-size:13px;color:var(--text-muted);line-height:1.6;}
+
+/* ─── Alert box ─── */
+.alert{border-radius:10px;padding:14px 18px;font-size:13px;line-height:1.6;border-left:3px solid;margin:20px 0;}
+.alert-info{background:rgba(91,138,245,.08);border-color:var(--primary);color:#a0b4f0;}
+.alert strong{color:#fff;}
+
+/* ─── Code block ─── */
+.code{background:#0b0d18;border:1px solid var(--border);border-radius:10px;padding:18px 20px;
+  font-family:'Fira Code',monospace;font-size:12px;color:#c9d4f0;overflow-x:auto;white-space:pre;line-height:1.7;margin:16px 0;}
+
+/* ─── Inline code ─── */
+code{background:rgba(91,138,245,.12);color:#8ba7f5;padding:2px 7px;border-radius:5px;font-family:'Fira Code',monospace;font-size:12px;}
+
+/* ─── Two-col ─── */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:20px 0;}
+@media(max-width:800px){.two-col{grid-template-columns:1fr;}}
+
+/* ─── Env table ─── */
+.env-table{width:100%;border-collapse:collapse;}
+.env-table td{padding:9px 12px;font-size:12px;border-bottom:1px solid rgba(30,34,53,.7);}
+.env-table td:first-child{font-family:'Fira Code',monospace;color:#8ba7f5;width:40%;}
+.env-table td:last-child{color:var(--text-muted);}
+
+/* ─── Mobile menu ─── */
+#menu-toggle{display:none;}
+@media(max-width:900px){
+  #sidebar{transform:translateX(-100%);}
+  #sidebar.open{transform:translateX(0);}
+  #main{margin-left:0;padding:24px 20px;}
+  #menu-toggle{display:flex;position:fixed;top:16px;left:16px;z-index:200;
+    background:var(--surface);border:1px solid var(--border);border-radius:9px;
+    padding:8px;cursor:pointer;align-items:center;justify-content:center;}
+}
+</style>
+</head>
+<body>
+
+<button id="menu-toggle" onclick="document.getElementById('sidebar').classList.toggle('open')">
+  <span class="material-icons-round" style="font-size:22px;color:var(--text)">menu</span>
+</button>
+
+<!-- ─── Sidebar ─── -->
+<aside id="sidebar">
+  <div class="logo">
+    <div class="logo-badge">
+      <div class="logo-icon">🏛️</div>
+      <div class="logo-text">
+        <span>ILP System</span>
+        <small>System Documentation v1.0</small>
+      </div>
+    </div>
+  </div>
+  <nav>
+    <div class="nav-section">Overview</div>
+    <a class="nav-item active" href="#overview"><span class="material-icons-round mi">home</span>System Overview</a>
+    <a class="nav-item" href="#architecture"><span class="material-icons-round mi">account_tree</span>Architecture</a>
+    <a class="nav-item" href="#deployment"><span class="material-icons-round mi">cloud</span>Deployment</a>
+
+    <div class="nav-section">Applications</div>
+    <a class="nav-item" href="#api"><span class="material-icons-round mi">dns</span>Backend API <span class="nav-badge">NestJS</span></a>
+    <a class="nav-item" href="#investor"><span class="material-icons-round mi">person</span>Investor Web <span class="nav-badge">Next.js</span></a>
+    <a class="nav-item" href="#admin"><span class="material-icons-round mi">admin_panel_settings</span>Admin Web <span class="nav-badge">Next.js</span></a>
+    <a class="nav-item" href="#mobile"><span class="material-icons-round mi">smartphone</span>Mobile App <span class="nav-badge">Flutter</span></a>
+
+    <div class="nav-section">Reference</div>
+    <a class="nav-item" href="#api-endpoints"><span class="material-icons-round mi">api</span>API Endpoints</a>
+    <a class="nav-item" href="#env-vars"><span class="material-icons-round mi">settings</span>Environment Vars</a>
+    <a class="nav-item" href="#flows"><span class="material-icons-round mi">route</span>User Flows</a>
+    <a class="nav-item" href="#cicd"><span class="material-icons-round mi">sync</span>CI/CD Pipeline</a>
+  </nav>
+</aside>
+
+<!-- ─── Main content ─── -->
+<main id="main">
+
+<!-- ═══ OVERVIEW ═══ -->
+<section id="overview">
+  <div class="hero">
+    <div class="hero-tag">🏛️ ILP Project · Lao PDR</div>
+    <h1>Investment Licensing<br/>Platform — System Manual</h1>
+    <p>Complete technical documentation for the ILP ecosystem: a government-grade investment licensing platform connecting investors, government officials, and the Ministry of Planning and Investment of Lao PDR.</p>
+    <div class="hero-chips">
+      <span class="chip chip-blue"><span class="material-icons-round" style="font-size:14px">dns</span>NestJS API</span>
+      <span class="chip chip-green"><span class="material-icons-round" style="font-size:14px">language</span>Next.js Investor Web</span>
+      <span class="chip chip-yellow"><span class="material-icons-round" style="font-size:14px">admin_panel_settings</span>Next.js Admin Web</span>
+      <span class="chip chip-purple"><span class="material-icons-round" style="font-size:14px">smartphone</span>Flutter Mobile</span>
+      <span class="chip chip-red"><span class="material-icons-round" style="font-size:14px">storage</span>PostgreSQL + Redis</span>
+    </div>
+  </div>
+
+  <div class="section-header">
+    <div class="section-tag">Platform Components</div>
+    <div class="section-title">4 Integrated Systems</div>
+    <div class="section-desc">The ILP platform is composed of four applications that work together to handle the full lifecycle of investment licensing in Lao PDR.</div>
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <div class="card-icon" style="background:rgba(91,138,245,.15);">🔌</div>
+      <h3>ilp-identity-api</h3>
+      <p>Central backend API built with NestJS. Handles authentication, registration, MOU workflows, obligations, notifications, and all business logic.</p>
+      <div class="card-tags">
+        <span class="chip chip-blue" style="font-size:11px;padding:4px 10px;">NestJS</span>
+        <span class="chip chip-red" style="font-size:11px;padding:4px 10px;">PostgreSQL</span>
+        <span class="chip chip-green" style="font-size:11px;padding:4px 10px;">Redis</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-icon" style="background:rgba(56,217,169,.15);">💼</div>
+      <h3>ilp-investor-web</h3>
+      <p>Investor-facing portal built with Next.js 15. Investors can register, track projects, view obligations, upload evidence, and monitor deadlines via the dashboard.</p>
+      <div class="card-tags">
+        <span class="chip chip-green" style="font-size:11px;padding:4px 10px;">Next.js 15</span>
+        <span class="chip chip-blue" style="font-size:11px;padding:4px 10px;">MUI</span>
+        <span class="chip chip-yellow" style="font-size:11px;padding:4px 10px;">React Query</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-icon" style="background:rgba(247,183,49,.15);">🛡️</div>
+      <h3>ilp-admin-web</h3>
+      <p>Government official and admin panel built with Next.js. Administrators review applications, approve MOUs, manage users, and oversee the licensing pipeline.</p>
+      <div class="card-tags">
+        <span class="chip chip-yellow" style="font-size:11px;padding:4px 10px;">Next.js</span>
+        <span class="chip chip-blue" style="font-size:11px;padding:4px 10px;">NextAuth</span>
+        <span class="chip chip-purple" style="font-size:11px;padding:4px 10px;">Tailwind</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-icon" style="background:rgba(139,92,246,.15);">📱</div>
+      <h3>ilp_mobile</h3>
+      <p>Flutter mobile application for investors on-the-go. Supports authentication, project tracking, and notification features for both iOS and Android.</p>
+      <div class="card-tags">
+        <span class="chip chip-purple" style="font-size:11px;padding:4px 10px;">Flutter</span>
+        <span class="chip chip-blue" style="font-size:11px;padding:4px 10px;">Dart</span>
+        <span class="chip chip-green" style="font-size:11px;padding:4px 10px;">iOS + Android</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- ═══ ARCHITECTURE ═══ -->
+<section id="architecture">
+  <div class="section-header">
+    <div class="section-tag">System Design</div>
+    <div class="section-title">Architecture Overview</div>
+    <div class="section-desc">All client applications communicate with a single NestJS REST API hosted on AWS. Data is persisted in PostgreSQL via Prisma ORM, with Redis for caching and sessions.</div>
+  </div>
+
+  <div class="arch">
+    <div class="arch-node" style="border-color:rgba(139,92,246,.3);">
+      <span class="icon">📱</span>
+      <div class="badge" style="background:rgba(139,92,246,.15);color:#a78bfa;">Flutter</div>
+      <h4>Mobile App</h4>
+      <p>iOS &amp; Android</p>
+    </div>
+    <div class="arch-node" style="border-color:rgba(56,217,169,.3);">
+      <span class="icon">💼</span>
+      <div class="badge" style="background:rgba(56,217,169,.15);color:#38d9a9;">Next.js</div>
+      <h4>Investor Portal</h4>
+      <p>Web · SSR</p>
+    </div>
+    <div class="arch-node" style="border-color:rgba(247,183,49,.3);">
+      <span class="icon">🛡️</span>
+      <div class="badge" style="background:rgba(247,183,49,.15);color:#f7b731;">Next.js</div>
+      <h4>Admin Panel</h4>
+      <p>Web · SSR</p>
+    </div>
+    <div class="arch-node" style="border-color:rgba(91,138,245,.4);background:rgba(91,138,245,.05);">
+      <span class="icon">🔌</span>
+      <div class="badge" style="background:rgba(91,138,245,.15);color:#7dacf5;">NestJS</div>
+      <h4>Identity API</h4>
+      <p>REST · v1 · JWT</p>
+    </div>
+    <div class="arch-node" style="border-color:rgba(252,92,101,.3);">
+      <span class="icon">🗄️</span>
+      <div class="badge" style="background:rgba(252,92,101,.15);color:#fc8a90;">Prisma</div>
+      <h4>PostgreSQL</h4>
+      <p>Primary Database</p>
+    </div>
+    <div class="arch-node" style="border-color:rgba(252,92,101,.3);">
+      <span class="icon">⚡</span>
+      <div class="badge" style="background:rgba(247,183,49,.15);color:#f7b731;">Cache</div>
+      <h4>Redis</h4>
+      <p>Sessions &amp; Cache</p>
+    </div>
+    <div class="arch-node" style="border-color:rgba(56,217,169,.3);">
+      <span class="icon">☁️</span>
+      <div class="badge" style="background:rgba(56,217,169,.15);color:#38d9a9;">AWS</div>
+      <h4>ECR + EC2</h4>
+      <p>Container Hosting</p>
+    </div>
+    <div class="arch-node">
+      <span class="icon">🪣</span>
+      <div class="badge" style="background:rgba(247,183,49,.15);color:#f7b731;">Storage</div>
+      <h4>AWS S3</h4>
+      <p>File Uploads</p>
+    </div>
+  </div>
+
+  <div class="alert alert-info">
+    <strong>Clean Architecture:</strong> The API follows Clean Architecture principles — <code>adapters/controllers</code> → <code>usecases</code> → <code>frameworks</code> (Prisma/Redis). Business logic is fully decoupled from infrastructure.
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- ═══ BACKEND API ═══ -->
+<section id="api">
+  <div class="section-header">
+    <div class="section-tag">Backend · ilp-identity-api</div>
+    <div class="section-title">Backend API</div>
+    <div class="section-desc">NestJS REST API with JWT authentication, versioned endpoints (<code>/api/v1/</code>), Swagger docs, rate limiting (100 req/min), and global exception filtering.</div>
+  </div>
+
+  <div class="stack">
+    <div class="stack-item"><div class="stack-dot" style="background:#e02d2d;"></div>NestJS 10</div>
+    <div class="stack-item"><div class="stack-dot" style="background:#336791;"></div>PostgreSQL</div>
+    <div class="stack-item"><div class="stack-dot" style="background:#5b8af5;"></div>Prisma ORM</div>
+    <div class="stack-item"><div class="stack-dot" style="background:#dc382d;"></div>Redis</div>
+    <div class="stack-item"><div class="stack-dot" style="background:#f7b731;"></div>JWT / Passport</div>
+    <div class="stack-item"><div class="stack-dot" style="background:#38d9a9;"></div>Swagger / OpenAPI</div>
+    <div class="stack-item"><div class="stack-dot" style="background:#a78bfa;"></div>Docker · AWS ECR</div>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="card-icon" style="background:rgba(91,138,245,.15);">🔐</div>
+      <h3>Authentication</h3>
+      <p>JWT Bearer tokens with access + refresh token pair. NextAuth integration for web apps. Rate-limited login endpoint. Session stored in Redis.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon" style="background:rgba(56,217,169,.15);">📋</div>
+      <h3>Registration Workflow</h3>
+      <p>Multi-step investor registration: TIN lookup → Company details → Documents → Review → Submit. Admin review and approval pipeline.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon" style="background:rgba(247,183,49,.15);">📄</div>
+      <h3>MOU Management</h3>
+      <p>5-step MOU approval flow with confirmation dialogs per step. Steps 4-5 auto-approve. Full audit trail with status history.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon" style="background:rgba(139,92,246,.15);">✅</div>
+      <h3>Obligations Tracking</h3>
+      <p>Auto-creates obligation records from templates when MOU is approved. Computes dueDate via SLA days, tracks urgency levels (CRITICAL/WARNING/NORMAL).</p>
+    </div>
+    <div class="card">
+      <div class="card-icon" style="background:rgba(252,92,101,.15);">🔍</div>
+      <h3>FS-OCR</h3>
+      <p>Financial Statement OCR extraction. Processes uploaded PDF financial documents and extracts structured financial data automatically.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon" style="background:rgba(56,217,169,.15);">🔔</div>
+      <h3>Notifications</h3>
+      <p>In-app notification system for status changes, approaching deadlines, and approval events. Real-time delivery via API polling.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- ═══ API ENDPOINTS ═══ -->
+<section id="api-endpoints">
+  <div class="section-header">
+    <div class="section-tag">Reference</div>
+    <div class="section-title">API Endpoints</div>
+    <div class="section-desc">Base URL: <code>https://ilp-api-uat.aidclaos.com/api/v1</code> — All endpoints (except Auth) require <code>Authorization: Bearer &lt;token&gt;</code></div>
+  </div>
+
+  <h3 style="color:#fff;margin:24px 0 12px;font-size:16px;">🔐 Authentication</h3>
+  <table class="api-table">
+    <tr><th>Method</th><th>Endpoint</th><th>Description</th></tr>
+    <tr><td><span class="method method-post">POST</span></td><td><span class="path">/auth/login</span></td><td>Login with email+password, returns JWT pair</td></tr>
+    <tr><td><span class="method method-post">POST</span></td><td><span class="path">/auth/refresh</span></td><td>Refresh access token using refresh token</td></tr>
+    <tr><td><span class="method method-post">POST</span></td><td><span class="path">/auth/logout</span></td><td>Revoke refresh token</td></tr>
+    <tr><td><span class="method method-get">GET</span></td><td><span class="path">/auth/me</span></td><td>Get current user profile <span class="auth-badge">🔒 Auth</span></td></tr>
+  </table>
+
+  <h3 style="color:#fff;margin:24px 0 12px;font-size:16px;">📋 Registration</h3>
+  <table class="api-table">
+    <tr><th>Method</th><th>Endpoint</th><th>Description</th></tr>
+    <tr><td><span class="method method-post">POST</span></td><td><span class="path">/registration/tin-lookup</span></td><td>Look up investor by TIN number</td></tr>
+    <tr><td><span class="method method-post">POST</span></td><td><span class="path">/registration/submit</span></td><td>Submit investor registration application</td></tr>
+    <tr><td><span class="method method-get">GET</span></td><td><span class="path">/registration/status</span></td><td>Get registration status for current user</td></tr>
+  </table>
+
+  <h3 style="color:#fff;margin:24px 0 12px;font-size:16px;">📄 MOU Management</h3>
+  <table class="api-table">
+    <tr><th>Method</th><th>Endpoint</th><th>Description</th></tr>
+    <tr><td><span class="method method-get">GET</span></td><td><span class="path">/mou/requests</span></td><td>List MOU requests <span class="auth-badge">🔒 Auth</span></td></tr>
+    <tr><td><span class="method method-post">POST</span></td><td><span class="path">/mou/requests</span></td><td>Create new MOU request</td></tr>
+    <tr><td><span class="method method-patch">PATCH</span></td><td><span class="path">/mou/requests/:id/step/:step</span></td><td>Approve MOU step (1-5)</td></tr>
+    <tr><td><span class="method method-get">GET</span></td><td><span class="path">/mou/requests/:id</span></td><td>Get MOU request detail</td></tr>
+  </table>
+
+  <h3 style="color:#fff;margin:24px 0 12px;font-size:16px;">✅ Obligations</h3>
+  <table class="api-table">
+    <tr><th>Method</th><th>Endpoint</th><th>Description</th></tr>
+    <tr><td><span class="method method-get">GET</span></td><td><span class="path">/projects/:projectId/obligations</span></td><td>List project obligations with countdown</td></tr>
+    <tr><td><span class="method method-patch">PATCH</span></td><td><span class="path">/projects/obligations/:id/status</span></td><td>Update obligation status + evidence</td></tr>
+    <tr><td><span class="method method-get">GET</span></td><td><span class="path">/dashboard/investor/obligations/:id</span></td><td>Get single obligation detail</td></tr>
+    <tr><td><span class="method method-patch">PATCH</span></td><td><span class="path">/dashboard/investor/obligations/:id/status</span></td><td>Update status (investor route)</td></tr>
+  </table>
+
+  <h3 style="color:#fff;margin:24px 0 12px;font-size:16px;">📊 Investor Dashboard</h3>
+  <table class="api-table">
+    <tr><th>Method</th><th>Endpoint</th><th>Description</th></tr>
+    <tr><td><span class="method method-get">GET</span></td><td><span class="path">/dashboard/investor</span></td><td>Full dashboard data (phases, KPI, tasks, docs)</td></tr>
+    <tr><td><span class="method method-get">GET</span></td><td><span class="path">/dashboard/investor/phases</span></td><td>Phase lifecycle (4 or 5 phases by sector)</td></tr>
+    <tr><td><span class="method method-get">GET</span></td><td><span class="path">/dashboard/investor/tasks</span></td><td>Task list from obligations</td></tr>
+    <tr><td><span class="method method-get">GET</span></td><td><span class="path">/dashboard/investor/kpi</span></td><td>KPI statistics cards</td></tr>
+    <tr><td><span class="method method-get">GET</span></td><td><span class="path">/dashboard/investor/calendar</span></td><td>Calendar events and deadlines</td></tr>
+    <tr><td><span class="method method-get">GET</span></td><td><span class="path">/dashboard/investor/documents</span></td><td>Paginated document queue</td></tr>
+  </table>
+
+  <h3 style="color:#fff;margin:24px 0 12px;font-size:16px;">🔍 OCR &amp; Files</h3>
+  <table class="api-table">
+    <tr><th>Method</th><th>Endpoint</th><th>Description</th></tr>
+    <tr><td><span class="method method-post">POST</span></td><td><span class="path">/fs-ocr/upload</span></td><td>Upload financial statement PDF for OCR</td></tr>
+    <tr><td><span class="method method-get">GET</span></td><td><span class="path">/fs-ocr/:id</span></td><td>Get OCR result</td></tr>
+    <tr><td><span class="method method-get">GET</span></td><td><span class="path">/legal</span></td><td>List legal documents (T&amp;C, Privacy Policy)</td></tr>
+  </table>
+</section>
+
+<hr class="divider"/>
+
+<!-- ═══ INVESTOR WEB ═══ -->
+<section id="investor">
+  <div class="section-header">
+    <div class="section-tag">Frontend · ilp-investor-web</div>
+    <div class="section-title">Investor Portal</div>
+    <div class="section-desc">Next.js 15 App Router web application. Server-side rendered for performance and SEO. Protected routes via NextAuth JWT session.</div>
+  </div>
+
+  <div class="stack">
+    <div class="stack-item"><div class="stack-dot" style="background:#000;border:1px solid #444;"></div>Next.js 15</div>
+    <div class="stack-item"><div class="stack-dot" style="background:#0070f3;"></div>React 19</div>
+    <div class="stack-item"><div class="stack-dot" style="background:#007fff;"></div>MUI v6</div>
+    <div class="stack-item"><div class="stack-dot" style="background:#f7b731;"></div>TanStack Query</div>
+    <div class="stack-item"><div class="stack-dot" style="background:#5b8af5;"></div>NextAuth.js</div>
+    <div class="stack-item"><div class="stack-dot" style="background:#e02d2d;"></div>react-pdf v7</div>
+    <div class="stack-item"><div class="stack-dot" style="background:#38d9a9;"></div>TypeScript</div>
+  </div>
+
+  <h3 style="color:#fff;margin:24px 0 12px;font-size:16px;">Pages &amp; Features</h3>
+  <div class="cards">
+    <div class="card"><div class="card-icon" style="background:rgba(56,217,169,.15);">🏠</div><h3>Landing Page (<code>/</code>)</h3><p>Public marketing page with project overview, registration CTA, legal documents PDF viewer, and digital map section.</p></div>
+    <div class="card"><div class="card-icon" style="background:rgba(91,138,245,.15);">🔐</div><h3>Auth (<code>/auth/*</code>)</h3><p>Multi-step registration (TIN → Details → Documents → Review), login with rate limiting, and session management via NextAuth.</p></div>
+    <div class="card"><div class="card-icon" style="background:rgba(247,183,49,.15);">📊</div><h3>Dashboard (<code>/dashboard</code>)</h3><p>Phase lifecycle tracker, KPI cards, obligation task list, document submission queue with pagination, and deadline calendar.</p></div>
+    <div class="card"><div class="card-icon" style="background:rgba(139,92,246,.15);">📋</div><h3>Task Detail (<code>/dashboard/tasks/[id]</code>)</h3><p>Full obligation detail with status update, evidence file upload (PDF/image), preview before upload, and remarks field.</p></div>
+    <div class="card"><div class="card-icon" style="background:rgba(252,92,101,.15);">📄</div><h3>PDF Preview</h3><p>Full-screen PDF viewer using react-pdf v7 + local PDF.js worker. Page navigation, zoom, fullscreen, download, print. Keyboard shortcuts: ←/→, +/-, F, Esc.</p></div>
+    <div class="card"><div class="card-icon" style="background:rgba(56,217,169,.15);">🗺️</div><h3>Digital Map</h3><p>Interactive investment zone map showing project locations, sectors, and investment opportunities across Lao PDR.</p></div>
+  </div>
+
+  <h3 style="color:#fff;margin:24px 0 12px;font-size:16px;">Project Structure</h3>
+  <div class="code">src/
+├── app/                    # Next.js App Router pages
+│   ├── page.tsx            # Landing page
+│   ├── auth/               # Login / Registration flow
+│   ├── dashboard/          # Investor dashboard
+│   │   ├── page.tsx        # Main dashboard
+│   │   └── tasks/[id]/     # Obligation task detail
+│   └── api/
+│       └── pdf-proxy/      # CORS proxy for PDF files
+├── features/               # Feature modules
+│   ├── auth/               # Auth forms and hooks
+│   ├── dashboard/          # Dashboard API + components
+│   ├── landing/            # Landing page sections
+│   └── digital-map/        # Map feature
+└── shared/
+    ├── components/
+    │   └── PdfPreview.tsx  # Reusable PDF viewer
+    └── utils/
+        └── apiClient.ts    # Axios instance</div>
+</section>
+
+<hr class="divider"/>
+
+<!-- ═══ ADMIN WEB ═══ -->
+<section id="admin">
+  <div class="section-header">
+    <div class="section-tag">Frontend · ilp-admin-web</div>
+    <div class="section-title">Admin Panel</div>
+    <div class="section-desc">Next.js application for government officials and administrators. Handles user management, registration reviews, MOU approvals, and system monitoring.</div>
+  </div>
+
+  <div class="stack">
+    <div class="stack-item"><div class="stack-dot" style="background:#000;border:1px solid #444;"></div>Next.js</div>
+    <div class="stack-item"><div class="stack-dot" style="background:#5b8af5;"></div>NextAuth.js</div>
+    <div class="stack-item"><div class="stack-dot" style="background:#38bdf8;"></div>Tailwind CSS</div>
+    <div class="stack-item"><div class="stack-dot" style="background:#38d9a9;"></div>TypeScript</div>
+    <div class="stack-item"><div class="stack-dot" style="background:#f7b731;"></div>TanStack Query</div>
+  </div>
+
+  <div class="cards">
+    <div class="card"><div class="card-icon" style="background:rgba(247,183,49,.15);">👥</div><h3>User Management</h3><p>View, search, approve, and manage investor accounts. Role-based access control for admin vs government official roles.</p></div>
+    <div class="card"><div class="card-icon" style="background:rgba(91,138,245,.15);">📁</div><h3>Registration Review</h3><p>Review submitted investor registration applications. Approve or reject with remarks. Download submitted documents for verification.</p></div>
+    <div class="card"><div class="card-icon" style="background:rgba(56,217,169,.15);">📄</div><h3>MOU Approval</h3><p>5-step MOU approval workflow. Each step requires confirmation. Steps 4 and 5 auto-approve upon step 4 completion.</p></div>
+    <div class="card"><div class="card-icon" style="background:rgba(139,92,246,.15);">📊</div><h3>Admin Dashboard</h3><p>Overview statistics: total investors, pending registrations, active MOUs, and compliance metrics at a glance.</p></div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- ═══ MOBILE ═══ -->
+<section id="mobile">
+  <div class="section-header">
+    <div class="section-tag">Mobile · ilp_mobile</div>
+    <div class="section-title">Mobile Application</div>
+    <div class="section-desc">Flutter application supporting both iOS and Android platforms. Provides investors with on-the-go access to their projects, obligations, and notifications.</div>
+  </div>
+
+  <div class="stack">
+    <div class="stack-item"><div class="stack-dot" style="background:#54c5f8;"></div>Flutter 3</div>
+    <div class="stack-item"><div class="stack-dot" style="background:#0553b1;"></div>Dart</div>
+    <div class="stack-item"><div class="stack-dot" style="background:#f7b731;"></div>iOS + Android</div>
+    <div class="stack-item"><div class="stack-dot" style="background:#38d9a9;"></div>REST API</div>
+  </div>
+
+  <div class="cards">
+    <div class="card"><div class="card-icon" style="background:rgba(84,197,248,.15);">🔐</div><h3>Authentication</h3><p>Email/password login with JWT token management. Secure token storage using Flutter secure storage.</p></div>
+    <div class="card"><div class="card-icon" style="background:rgba(84,197,248,.15);">👤</div><h3>Investor Portal</h3><p>Project overview, obligation tracking, status updates, and document management from mobile devices.</p></div>
+    <div class="card"><div class="card-icon" style="background:rgba(84,197,248,.15);">👑</div><h3>Admin Features</h3><p>Limited admin features for government officials on mobile: review registrations and notifications.</p></div>
+    <div class="card"><div class="card-icon" style="background:rgba(84,197,248,.15);">🔔</div><h3>Notifications</h3><p>Push notifications for deadline reminders, status changes, and approval events.</p></div>
+  </div>
+
+  <h3 style="color:#fff;margin:24px 0 12px;font-size:16px;">App Structure</h3>
+  <div class="code">lib/
+├── main.dart              # App entry point
+├── core/                  # Core config, routing, themes
+├── features/
+│   ├── auth/              # Login screens + auth logic
+│   ├── investor/          # Investor dashboard + tasks
+│   └── admin/             # Admin review screens
+└── shared/                # Widgets, services, utilities</div>
+</section>
+
+<hr class="divider"/>
+
+<!-- ═══ USER FLOWS ═══ -->
+<section id="flows">
+  <div class="section-header">
+    <div class="section-tag">Business Logic</div>
+    <div class="section-title">Key User Flows</div>
+  </div>
+
+  <h3 style="color:#fff;margin:0 0 16px;font-size:16px;">🔄 Investor Registration Flow</h3>
+  <div class="flow">
+    <div class="flow-step"><div class="flow-num">1</div><div class="flow-content"><h4>TIN Lookup</h4><p>Investor enters their Tax Identification Number. System looks up company info from the TIN database automatically.</p></div></div>
+    <div class="flow-step"><div class="flow-num">2</div><div class="flow-content"><h4>Company Details</h4><p>Investor reviews/confirms company information and fills in investment project details: sector, location, amount.</p></div></div>
+    <div class="flow-step"><div class="flow-num">3</div><div class="flow-content"><h4>Document Upload</h4><p>Required documents uploaded: business license, financial statements, project proposal. Supports PDF, JPG, PNG, DOCX.</p></div></div>
+    <div class="flow-step"><div class="flow-num">4</div><div class="flow-content"><h4>Review &amp; Submit</h4><p>Final review of all entered information before submission. Investor confirms accuracy and submits the application.</p></div></div>
+    <div class="flow-step"><div class="flow-num">5</div><div class="flow-content"><h4>Admin Review</h4><p>Government official reviews application in the Admin Panel. Approves or rejects with mandatory remarks.</p></div></div>
+    <div class="flow-step"><div class="flow-num">6</div><div class="flow-content"><h4>Account Activation</h4><p>Upon approval, investor account is activated and they receive login credentials. MOU workflow begins.</p></div></div>
+  </div>
+
+  <h3 style="color:#fff;margin:32px 0 16px;font-size:16px;">📄 MOU Approval Flow</h3>
+  <div class="flow">
+    <div class="flow-step"><div class="flow-num">1</div><div class="flow-content"><h4>MOU Draft Created</h4><p>MOU is drafted by the system based on the investment registration data.</p></div></div>
+    <div class="flow-step"><div class="flow-num">2</div><div class="flow-content"><h4>Step 1-3: Confirmation</h4><p>Each step requires explicit confirmation dialog from the admin/official before proceeding to the next step.</p></div></div>
+    <div class="flow-step"><div class="flow-num">3</div><div class="flow-content"><h4>Step 4: Auto-trigger</h4><p>Approving Step 4 automatically triggers Steps 4 and 5 completion. mouCompleted flag is set to true.</p></div></div>
+    <div class="flow-step"><div class="flow-num">4</div><div class="flow-content"><h4>Obligations Created</h4><p>Upon MOU completion, obligation records are automatically created from MouObligationTemplate based on the project sector and SLA days.</p></div></div>
+  </div>
+
+  <h3 style="color:#fff;margin:32px 0 16px;font-size:16px;">✅ Obligation Compliance Flow</h3>
+  <div class="flow">
+    <div class="flow-step"><div class="flow-num">1</div><div class="flow-content"><h4>Obligations Auto-Generated</h4><p>After MOU approval, obligations are created with due dates computed from mouCompletedAt + slaDays per template.</p></div></div>
+    <div class="flow-step"><div class="flow-num">2</div><div class="flow-content"><h4>Dashboard Monitoring</h4><p>Investor views all obligations in the dashboard. Each shows urgency level: CRITICAL (&lt;0 days), WARNING (≤30 days), NORMAL.</p></div></div>
+    <div class="flow-step"><div class="flow-num">3</div><div class="flow-content"><h4>Evidence Upload</h4><p>Investor navigates to obligation detail, selects files (PDF/image), previews before upload, adds remarks, and submits.</p></div></div>
+    <div class="flow-step"><div class="flow-num">4</div><div class="flow-content"><h4>Status Update</h4><p>Status updated to COMPLETED. completionDate recorded. Dashboard KPI and progress percentage updated in real time.</p></div></div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- ═══ ENV VARS ═══ -->
+<section id="env-vars">
+  <div class="section-header">
+    <div class="section-tag">Configuration</div>
+    <div class="section-title">Environment Variables</div>
+  </div>
+
+  <div class="two-col">
+    <div>
+      <h3 style="color:#fff;margin-bottom:12px;font-size:15px;">🔌 ilp-identity-api</h3>
+      <table class="env-table">
+        <tr><td>DATABASE_URL</td><td>PostgreSQL connection string</td></tr>
+        <tr><td>REDIS_URL</td><td>Redis connection URL</td></tr>
+        <tr><td>JWT_SECRET</td><td>JWT signing secret</td></tr>
+        <tr><td>JWT_REFRESH_SECRET</td><td>Refresh token secret</td></tr>
+        <tr><td>JWT_EXPIRES_IN</td><td>Access token TTL (e.g. 15m)</td></tr>
+        <tr><td>JWT_REFRESH_EXPIRES_IN</td><td>Refresh token TTL (e.g. 7d)</td></tr>
+        <tr><td>PORT</td><td>API server port (default: 3000)</td></tr>
+        <tr><td>HOST</td><td>Bind host (default: 0.0.0.0)</td></tr>
+        <tr><td>AWS_REGION</td><td>AWS region for S3</td></tr>
+        <tr><td>AWS_S3_BUCKET</td><td>S3 bucket for file uploads</td></tr>
+      </table>
+    </div>
+    <div>
+      <h3 style="color:#fff;margin-bottom:12px;font-size:15px;">💼 ilp-investor-web</h3>
+      <table class="env-table">
+        <tr><td>NEXT_PUBLIC_API_URL</td><td>Backend API base URL</td></tr>
+        <tr><td>NEXTAUTH_URL</td><td>App URL for NextAuth callbacks</td></tr>
+        <tr><td>NEXTAUTH_SECRET</td><td>NextAuth encryption secret</td></tr>
+        <tr><td>API_URL</td><td>Server-side API URL (internal)</td></tr>
+      </table>
+      <h3 style="color:#fff;margin:24px 0 12px;font-size:15px;">🛡️ ilp-admin-web</h3>
+      <table class="env-table">
+        <tr><td>NEXT_PUBLIC_API_URL</td><td>Backend API base URL</td></tr>
+        <tr><td>NEXTAUTH_URL</td><td>App URL for NextAuth</td></tr>
+        <tr><td>NEXTAUTH_SECRET</td><td>NextAuth encryption secret</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- ═══ DEPLOYMENT ═══ -->
+<section id="deployment">
+  <div class="section-header">
+    <div class="section-tag">Infrastructure</div>
+    <div class="section-title">Deployment</div>
+    <div class="section-desc">All services run on AWS EC2 instances behind a Docker orchestration layer. GitLab CI/CD automates builds and deployments to UAT and production environments.</div>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="card-icon" style="background:rgba(56,217,169,.15);">🌐</div>
+      <h3>UAT Environment</h3>
+      <p><strong>API:</strong> <code>https://ilp-api-uat.aidclaos.com</code><br/>Server: AWS EC2 · IP: 18.141.174.155<br/>Runner: EC2 IP: 172.31.29.64</p>
+    </div>
+    <div class="card">
+      <div class="card-icon" style="background:rgba(247,183,49,.15);">☁️</div>
+      <h3>Container Registry</h3>
+      <p>Docker images pushed to <strong>AWS ECR</strong> (<code>381491863053.dkr.ecr.ap-southeast-1.amazonaws.com</code>). Tagged by environment: <code>:uat</code>, <code>:latest</code>.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- ═══ CI/CD ═══ -->
+<section id="cicd">
+  <div class="section-header">
+    <div class="section-tag">DevOps</div>
+    <div class="section-title">CI/CD Pipeline</div>
+    <div class="section-desc">GitLab CI/CD with a self-hosted runner on EC2. Pipelines trigger on push to <code>release/v1.0</code> for UAT deployments.</div>
+  </div>
+
+  <div class="flow">
+    <div class="flow-step"><div class="flow-num">1</div><div class="flow-content"><h4>Code Push</h4><p>Developer pushes to <code>develop</code> branch, then merges to <code>release/v1.0</code> to trigger UAT pipeline.</p></div></div>
+    <div class="flow-step"><div class="flow-num">2</div><div class="flow-content"><h4>Docker Build</h4><p>GitLab Runner builds a Docker image from the <code>Dockerfile</code> and tags it with the environment name.</p></div></div>
+    <div class="flow-step"><div class="flow-num">3</div><div class="flow-content"><h4>Push to ECR</h4><p>Built image is authenticated and pushed to AWS ECR repository. Old images are tagged for rollback.</p></div></div>
+    <div class="flow-step"><div class="flow-num">4</div><div class="flow-content"><h4>Deploy to Server</h4><p>GitLab Runner SSHs into the EC2 server and runs <code>./deploy.sh</code> which pulls the latest image and restarts the container.</p></div></div>
+  </div>
+
+  <div class="alert alert-info">
+    <strong>Self-hosted Runner:</strong> The GitLab Runner is running as a Docker container on EC2 (172.31.29.64). Registered with tag <code>self-hosted</code>. No shared compute quota is consumed — pipelines run unlimited on your own server.
+  </div>
+
+  <div style="height:60px;"></div>
+</section>
+
+</main>
+
+<script>
+// Active nav highlighting on scroll
+const sections = document.querySelectorAll('section[id]');
+const navItems = document.querySelectorAll('.nav-item');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if(e.isIntersecting){
+      navItems.forEach(n => n.classList.remove('active'));
+      const active = document.querySelector(`.nav-item[href="#${e.target.id}"]`);
+      if(active) active.classList.add('active');
+    }
+  });
+}, {threshold:0.3, rootMargin:'-60px 0px -60% 0px'});
+sections.forEach(s => observer.observe(s));
+
+// Close sidebar on mobile nav click
+navItems.forEach(item => {
+  item.addEventListener('click', () => {
+    document.getElementById('sidebar').classList.remove('open');
+  });
+});
+</script>
+</body>
+</html>
